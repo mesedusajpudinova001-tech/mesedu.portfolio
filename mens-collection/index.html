@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#782b42">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Авторская мужская коллекция. Десять вещей, четыре образа. Демомагазин для портфолио Меседу.">
+  <title>Мужская коллекция · Портфолио Меседу</title>
+  <link rel="preload" href="assets/PTSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="rail.css?v=8">
+  <script defer src="app.js?v=9"></script>
+  <script defer src="rail.js?v=8"></script>
+</head>
+<body>
+  <header class="band"><div class="shell band-inner"><span class="signature">Портфолио Меседу</span><span>Демомагазин</span></div></header>
+  <main class="shell">
+    <div class="mast">
+      <h1>Мужская коллекция</h1>
+      <div class="actions">
+        <nav class="sections" aria-label="Разделы сайта"><a href="#vitrina">Витрина</a><a href="#catalog">Каталог</a><a href="#looks">Образы</a></nav>
+        <button class="bag" id="open-bag" aria-label="Открыть корзину">
+          <svg width="25" height="27" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 8.5h14.8l1.2 14H3.4z"/><path d="M8.2 9V6a3.8 3.8 0 0 1 7.6 0v3"/></svg>
+          <span id="bag-count" hidden></span>
+        </button>
+      </div>
+    </div>
+    <section id="cover" aria-label="На вешалке" aria-roledescription="карусель">
+      <div class="rack-stage" tabindex="0" aria-label="Вешалка. Листай стрелками влево и вправо">
+        <div class="rack-bar" aria-hidden="true"></div>
+        <div class="rack-items"></div>
+      </div>
+      <div class="rack-panel">
+        <div class="rack-controls">
+          <button type="button" class="rack-arrow" id="rack-prev" aria-label="Предыдущая вещь">←</button>
+          <div class="rack-info" aria-live="polite" aria-atomic="true">
+            <span class="rack-index"><span id="rack-counter">01 / 04</span><span class="rule"></span><span id="rack-tone">Белый</span></span>
+            <button type="button" class="rack-title" id="rack-product" data-item="white-longsleeve" aria-haspopup="dialog">Белый лонгслив</button>
+          </div>
+          <button type="button" class="rack-arrow" id="rack-next" aria-label="Следующая вещь">→</button>
+        </div>
+        <div class="rack-actions">
+          <button type="button" class="primary" id="rack-add" data-item="white-longsleeve" aria-haspopup="dialog">В корзину</button>
+          <a class="rack-catalog" href="#catalog">Весь каталог <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="catalog-view" aria-label="Каталог одежды">
+      <div class="toolbar">
+        <nav id="categories" aria-label="Категории товаров"></nav>
+        <label class="sorting"><span>Сортировка</span><select id="sort"><option value="collection">По коллекции</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></label>
+      </div>
+      <div class="catalog" id="catalog-grid"></div>
+    </section>
+    <section id="outfit-collection" aria-labelledby="outfits-title">
+      <h2 id="outfits-title">Готовые образы</h2>
+      <div class="catalog" id="outfit-grid"></div>
+    </section>
+    <section id="look-view" aria-label="Образы коллекции" hidden>
+      <a class="all-outfits" href="#looks">Все образы</a>
+      <div class="look-tabs" id="look-tabs" role="group" aria-label="Выбрать образ"></div>
+      <div class="look-layout">
+        <div class="look-stage"><img id="look-photo" alt=""></div>
+        <div class="look-body"><h2 id="look-title"></h2><p id="look-story"></p><h3>Вещи в образе</h3><div id="look-items"></div></div>
+      </div>
+    </section>
+  </main>
+  <footer id="contacts">
+    <div class="shell">
+      <div class="footer-columns">
+        <section aria-labelledby="footer-addresses">
+          <h2 id="footer-addresses">Адреса</h2>
+          <p>Здесь можно указать адрес каждого магазина и часы работы.</p>
+        </section>
+        <section aria-labelledby="footer-contacts">
+          <h2 id="footer-contacts">Контакты</h2>
+          <p>Место для телефона магазина, электронной почты и ссылки на мессенджер.</p>
+        </section>
+      </div>
+      <div class="footer-bottom"><span>Демопроект Меседу. Все вещи и образы вымышлены.</span><a href="#catalog">К каталогу</a></div>
+    </div>
+  </footer>
+
+  <dialog id="product" aria-labelledby="product-name">
+    <button class="close" type="button" aria-label="Закрыть карточку">×</button>
+    <div class="detail">
+      <div class="gallery-side">
+        <div class="detail-stage"><img id="detail-photo" class="detail-photo" alt=""></div>
+        <div id="gallery" class="gallery" role="group" aria-label="Фотографии товара">
+          <button data-view="item">Вещь отдельно</button><button data-view="look">Весь образ</button>
+        </div>
+      </div>
+      <div class="detail-copy">
+        <p id="product-color" class="color"></p><h2 id="product-name"></h2><p id="product-price" class="price"></p>
+        <p id="product-description" class="description"></p>
+        <details id="size-help"><summary>Как выбрать размер</summary>
+          <p>Ориентиры для этой демоколлекции. Сними мерки по телу в сантиметрах.</p>
+          <table><thead><tr><th>Размер</th><th>Грудь</th><th>Талия</th></tr></thead><tbody>
+            <tr><th>S</th><td>88–95</td><td>72–79</td></tr><tr><th>M</th><td>96–103</td><td>80–87</td></tr>
+            <tr><th>L</th><td>104–111</td><td>88–95</td></tr><tr><th>XL</th><td>112–119</td><td>96–103</td></tr>
+          </tbody></table>
+        </details>
+        <div class="paired"><h3>Сочетается с</h3><div id="pair-item"></div></div>
+      </div>
+    </div>
+    <div class="purchase-bar">
+      <fieldset id="sizes"><legend id="size-label">Размер</legend><div class="size-options"></div></fieldset>
+      <button type="button" class="primary" id="add-item" aria-describedby="product-demo">Добавить в корзину</button>
+      <p class="demo-note" id="product-demo">Все вещи и образы вымышлены. Это проект для портфолио, без оплаты и доставки.</p>
+    </div>
+  </dialog>
+  <dialog id="cart" aria-labelledby="cart-name" aria-describedby="cart-demo">
+    <div class="cart-header"><h2 id="cart-name">Корзина</h2><button class="close" type="button" aria-label="Закрыть корзину">×</button></div>
+    <p class="demo-note" id="cart-demo">Все вещи и образы вымышлены. Корзина считает сумму для примера, без оплаты и доставки.</p>
+    <div id="cart-contents"></div>
+  </dialog>
+</body></html>
