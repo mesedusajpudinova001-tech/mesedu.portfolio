@@ -510,15 +510,12 @@ h2 {
 }
 
 .phone-showcase {
-  display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-  align-items: center;
-  gap: clamp(2.5rem, 8vw, 9rem);
   padding-bottom: clamp(4rem, 8vw, 7.5rem);
 }
 
 .phone-showcase-copy {
-  max-width: 27rem;
+  padding-top: clamp(5.5rem, 12vw, 11.5rem);
+  padding-bottom: clamp(2.2rem, 4vw, 4rem);
 }
 
 .phone-showcase-copy h2 {
@@ -527,6 +524,7 @@ h2 {
 }
 
 .phone-showcase-copy > p:last-child {
+  max-width: 28rem;
   margin-bottom: 0;
   color: var(--ink-soft);
   font-size: 1.02rem;
@@ -536,48 +534,35 @@ h2 {
 .phone-stage {
   position: relative;
   display: grid;
-  min-height: clamp(36rem, 52vw, 46rem);
+  min-height: clamp(36rem, 49vw, 45rem);
   overflow: hidden;
   place-items: center;
-  color: #fffdf9;
-  background: #111415;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(112, 41, 56, 0.09), transparent 42%),
+    linear-gradient(145deg, #ded6ca, #f5f1ea);
 }
 
 .phone-stage::before,
 .phone-stage::after {
-  position: absolute;
-  border: 1px solid rgba(230, 222, 209, 0.16);
-  border-radius: 50%;
-  content: "";
-}
-
-.phone-stage::before {
-  top: -22%;
-  right: -15%;
-  width: min(33rem, 79%);
-  aspect-ratio: 1;
-}
-
-.phone-stage::after {
-  bottom: -34%;
-  left: -18%;
-  width: min(42rem, 105%);
-  aspect-ratio: 1;
+  content: none;
 }
 
 .phones-row {
   position: relative;
   z-index: 1;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
   justify-content: center;
-  width: 100%;
-  padding: 2rem 1rem;
+  gap: clamp(1.5rem, 4.6vw, 5.5rem);
+  width: min(100% - 3rem, 82rem);
+  padding: 2rem 0;
 }
 
 .phone-frame {
   position: relative;
-  z-index: 2;
+  justify-self: center;
+  width: min(16rem, 100%);
   aspect-ratio: 0.48;
   padding: 0.48rem;
   border: 0.34rem solid #2a2d2e;
@@ -588,25 +573,11 @@ h2 {
 
 .phone-frame--left,
 .phone-frame--right {
-  width: min(11.8rem, 28%);
-}
-
-.phone-frame--left {
-  z-index: 1;
-  margin-right: -1.7rem;
-  transform: translateY(1.4rem) rotate(-5deg);
+  width: min(15.2rem, 100%);
 }
 
 .phone-frame--center {
-  width: min(15.2rem, 35%);
-  z-index: 3;
-  transform: translateY(-0.55rem);
-}
-
-.phone-frame--right {
-  z-index: 1;
-  margin-left: -1.7rem;
-  transform: translateY(1.4rem) rotate(5deg);
+  width: min(16.4rem, 100%);
 }
 
 .phone-speaker {
@@ -654,8 +625,7 @@ h2 {
 }
 
 .phone-hero-image,
-.phone-story-image,
-.phone-quote-image {
+.phone-story-image {
   width: 100%;
   object-fit: cover;
 }
@@ -669,7 +639,8 @@ h2 {
 }
 
 .phone-compact-copy h3,
-.phone-screen--story h3 {
+.phone-screen--hero h3,
+.phone-screen--plan h3 {
   margin: 0 0 0.28rem;
   font-family: var(--sans);
   font-size: 0.76rem;
@@ -693,12 +664,13 @@ h2 {
   color: var(--wine);
 }
 
-.phone-screen--story {
+.phone-screen--hero {
   padding-inline: 0.78rem;
   background: #ded5c8;
 }
 
-.phone-screen--story h3 {
+.phone-screen--hero h3,
+.phone-screen--plan h3 {
   max-width: 10ch;
   margin-bottom: 0.7rem;
   font-size: 0.92rem;
@@ -715,26 +687,37 @@ h2 {
   color: #504c48;
 }
 
-.phone-screen--quote {
-  color: #f7f2e9;
-  background: #181b1c;
+.phone-screen--plan {
+  padding-inline: 0.8rem;
+  background: #f8f5ef;
 }
 
-.phone-quote-image {
-  height: 39%;
-  margin: 0.15rem 0 0.9rem;
-  opacity: 0.78;
+.floor-plan {
+  width: 100%;
+  margin: 0.2rem 0 0.7rem;
 }
 
-.phone-quote-text {
+.floor-plan rect,
+.floor-plan path {
+  fill: none;
+  stroke: #5b5752;
+  stroke-width: 1.5;
+}
+
+.floor-plan text {
+  fill: #702938;
+  font-family: var(--sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+}
+
+.phone-plan-data {
   margin: 0;
-  font-size: 0.78rem;
-  letter-spacing: -0.05em;
-  line-height: 1.02;
-}
-
-.phone-screen--quote .phone-screen-note {
-  color: #d7a5af;
+  color: var(--ink-soft);
+  font-size: 0.58rem;
+  line-height: 1.35;
 }
 
 .gallery {
@@ -1273,92 +1256,85 @@ h2 {
     display: block;
   }
 
-  .phone-showcase {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+  .phone-showcase-copy {
+    padding-top: clamp(4.5rem, 13vw, 6rem);
+    padding-bottom: 2rem;
   }
 
   .phone-stage {
-    min-height: 32rem;
+    min-height: auto;
   }
 
   .phones-row {
-    padding-inline: 0.3rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(16rem, 78vw));
+    justify-content: start;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.5rem 11vw 1.8rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
 
-  .phone-frame {
-    padding: 0.3rem;
-    border-width: 0.25rem;
-    border-radius: 1.45rem;
+  .phones-row::-webkit-scrollbar {
+    display: none;
   }
 
+  .phone-frame,
   .phone-frame--left,
+  .phone-frame--center,
   .phone-frame--right {
-    width: min(8.8rem, 28.5%);
-  }
-
-  .phone-frame--left {
-    margin-right: -1.2rem;
-    transform: translateY(1rem) rotate(-5deg);
-  }
-
-  .phone-frame--center {
-    width: min(12.2rem, 38%);
-  }
-
-  .phone-frame--right {
-    margin-left: -1.2rem;
-    transform: translateY(1rem) rotate(5deg);
+    width: 100%;
+    margin: 0;
+    padding: 0.38rem;
+    border-width: 0.27rem;
+    border-radius: 1.55rem;
+    transform: none;
+    scroll-snap-align: center;
   }
 
   .phone-speaker {
-    top: 0.54rem;
-    width: 2.25rem;
-    height: 0.18rem;
+    top: 0.62rem;
+    width: 2.55rem;
+    height: 0.19rem;
   }
 
   .phone-screen {
-    padding: 1.35rem 0.48rem 0.55rem;
-    border-radius: 1.08rem;
+    padding: 1.5rem 0.58rem 0.65rem;
+    border-radius: 1.18rem;
   }
 
   .phone-screen-top {
-    margin-bottom: 0.48rem;
-    font-size: 0.35rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.42rem;
   }
 
   .phone-screen-label {
-    margin-bottom: 0.42rem;
-    font-size: 0.37rem;
-  }
-
-  .phone-compact-copy {
-    padding-top: 0.45rem;
+    margin-bottom: 0.48rem;
+    font-size: 0.43rem;
   }
 
   .phone-compact-copy h3,
-  .phone-screen--story h3,
-  .phone-quote-text {
-    font-size: 0.58rem;
+  .phone-screen--hero h3,
+  .phone-screen--plan h3 {
+    font-size: 0.76rem;
   }
 
   .phone-compact-copy p,
   .phone-screen-body,
-  .phone-screen-note {
-    font-size: 0.39rem;
+  .phone-screen-note,
+  .phone-plan-data {
+    font-size: 0.49rem;
   }
 
-  .phone-screen--story {
-    padding-inline: 0.55rem;
+  .phone-screen--hero,
+  .phone-screen--plan {
+    padding-inline: 0.64rem;
   }
 
   .phone-story-image {
-    min-height: 6.5rem;
-    margin-bottom: 0.4rem;
-  }
-
-  .phone-quote-image {
-    margin-bottom: 0.55rem;
+    min-height: 7.3rem;
   }
 
   .gallery-heading > p:last-child {
