@@ -28,11 +28,12 @@
 
       <nav id="nav" class="navigation" aria-label="Основная навигация">
         <a href="#residence">Резиденция</a>
+        <a href="plan.html">Планировка</a>
         <a href="#homes">Другие дома</a>
         <a href="#concept">Концепция</a>
       </nav>
 
-      <a class="header-link" href="#homes">Другие дома</a>
+      <a class="header-link" href="plan.html">Планировка</a>
     </header>
 
     <main id="content">
@@ -51,6 +52,7 @@
               <span class="screen-brand-title">AFL / Private Homes</span>
               <nav class="screen-navigation" aria-label="Быстрая навигация">
                 <a href="#residence">Резиденции</a>
+                <a href="plan.html">Планировка</a>
                 <a href="#homes">Другие дома</a>
                 <a href="#concept">О проекте</a>
               </nav>
@@ -96,9 +98,12 @@
               Главный дом коллекции — открытый городу, но оставляющий всё лишнее за пределами сада.
               Тёплый камень, вода, зелень и мягкий вечерний свет.
             </p>
-            <button class="text-button" type="button" data-image="https://mesedu-private-homes.mesedusajpudinova001.chatgpt.site/assets/hero-dubai-distant.png" data-title="Dubai Hills">
-              Рассмотреть главный ракурс
-            </button>
+            <div class="intro-actions">
+              <button class="text-button" type="button" data-image="https://mesedu-private-homes.mesedusajpudinova001.chatgpt.site/assets/hero-dubai-distant.png" data-title="Dubai Hills">
+                Рассмотреть главный ракурс
+              </button>
+              <a class="text-button text-button--link" href="plan.html">Смотреть планировку</a>
+            </div>
           </div>
         </div>
       </section>
@@ -108,7 +113,7 @@
           <p class="section-kicker">02 / в телефоне</p>
           <h2 id="phone-showcase-title">Три экрана.<br />Всё понятно.</h2>
           <p>
-            Каждый экран показывает что-то своё: дом, первое впечатление и его планировку.
+            Каждый экран показывает дом по-своему: выбор, первое впечатление и его детали.
           </p>
         </div>
 
@@ -146,29 +151,18 @@
               </div>
             </article>
 
-            <article class="phone-frame phone-frame--right" aria-label="Экран с планировкой главного дома">
+            <article class="phone-frame phone-frame--right" aria-label="Экран с карточкой дома у озера">
               <div class="phone-speaker"></div>
-              <div class="phone-screen phone-screen--plan">
+              <div class="phone-screen phone-screen--lake">
                 <div class="phone-screen-top">
                   <span>AFL</span>
                   <span>03 / 03</span>
                 </div>
-                <p class="phone-screen-label">Планировка</p>
-                <h3>Первый этаж</h3>
-                <svg class="floor-plan" viewBox="0 0 240 260" role="img" aria-label="Концептуальный план первого этажа">
-                  <rect x="16" y="16" width="208" height="228" rx="2" />
-                  <rect x="34" y="36" width="112" height="110" />
-                  <rect x="146" y="36" width="58" height="110" />
-                  <rect x="34" y="146" width="86" height="76" />
-                  <rect x="120" y="146" width="84" height="76" />
-                  <path d="M92 16v20M120 146v76M146 88h58M76 146v76" />
-                  <text x="90" y="92">ГОСТИНАЯ</text>
-                  <text x="175" y="92">КУХНЯ</text>
-                  <text x="77" y="187">ТЕРРАСА</text>
-                  <text x="162" y="187">ХОЛЛ</text>
-                </svg>
-                <p class="phone-plan-data">620 м² · 2 этажа</p>
-                <span class="phone-screen-note">Смотреть планировку</span>
+                <p class="phone-screen-label">Вид на озеро</p>
+                <img class="phone-lake-image" src="https://mesedu-private-homes.mesedusajpudinova001.chatgpt.site/assets/home-lake.png" alt="Дом у озера" />
+                <h3>Дом у озера</h3>
+                <p class="phone-screen-body">410 м² · 3 спальни · от 3,9 млн AED</p>
+                <span class="phone-screen-note">Открыть резиденцию</span>
               </div>
             </article>
           </div>
