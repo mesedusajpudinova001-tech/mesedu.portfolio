@@ -509,6 +509,153 @@ h2 {
   cursor: pointer;
 }
 
+.phone-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(2.5rem, 8vw, 9rem);
+  padding-bottom: clamp(4rem, 8vw, 7.5rem);
+}
+
+.phone-showcase-copy {
+  max-width: 27rem;
+}
+
+.phone-showcase-copy h2 {
+  margin-bottom: 1.35rem;
+  font-size: clamp(2.9rem, 5vw, 5.4rem);
+}
+
+.phone-showcase-copy > p:last-child {
+  margin-bottom: 0;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.phone-stage {
+  position: relative;
+  display: grid;
+  min-height: clamp(38rem, 55vw, 49rem);
+  overflow: hidden;
+  place-items: center;
+  background:
+    radial-gradient(circle at 55% 49%, rgba(112, 41, 56, 0.12), transparent 35%),
+    linear-gradient(145deg, #e4ddd1, #f5f1ea);
+}
+
+.phone-stage::before,
+.phone-stage::after {
+  position: absolute;
+  border: 1px solid rgba(112, 41, 56, 0.2);
+  border-radius: 50%;
+  content: "";
+}
+
+.phone-stage::before {
+  width: min(34rem, 79%);
+  aspect-ratio: 1;
+}
+
+.phone-stage::after {
+  width: min(45rem, 105%);
+  aspect-ratio: 1;
+}
+
+.phone-frame {
+  position: relative;
+  z-index: 1;
+  width: min(22.5rem, 66%);
+  aspect-ratio: 0.48;
+  padding: 0.6rem;
+  border: 0.4rem solid #272a2c;
+  border-radius: 2.35rem;
+  background: #171a1b;
+  box-shadow: 0 2rem 3rem rgba(26, 28, 28, 0.27);
+}
+
+.phone-speaker {
+  position: absolute;
+  z-index: 2;
+  top: 0.95rem;
+  left: 50%;
+  width: 4rem;
+  height: 0.3rem;
+  border-radius: 2rem;
+  background: #0c0e0f;
+  transform: translateX(-50%);
+}
+
+.phone-screen {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  width: 100%;
+  height: 100%;
+  padding: 2.15rem 0.9rem 1rem;
+  overflow: hidden;
+  border-radius: 1.72rem;
+  color: var(--ink);
+  background: #f5f1eb;
+}
+
+.phone-screen-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.phone-screen-label {
+  margin: 0 0 0.1rem;
+  color: var(--wine);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.phone-home {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(42, 35, 39, 0.12);
+  background: #fffdfa;
+}
+
+.phone-home img {
+  width: 100%;
+  height: clamp(7.3rem, 12vw, 10.2rem);
+  object-fit: cover;
+}
+
+.phone-home div {
+  padding: 0.75rem 0.72rem 0.82rem;
+}
+
+.phone-home h3 {
+  margin: 0 0 0.24rem;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.phone-home p,
+.phone-screen-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.6rem;
+  line-height: 1.35;
+}
+
+.phone-screen-note {
+  padding-top: 0.2rem;
+  color: var(--wine);
+}
+
 .gallery {
   padding-bottom: clamp(4rem, 8vw, 7.5rem);
 }
@@ -1043,6 +1190,19 @@ h2 {
 
   .gallery-heading {
     display: block;
+  }
+
+  .phone-showcase {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .phone-stage {
+    min-height: 37rem;
+  }
+
+  .phone-frame {
+    width: min(21rem, 76%);
   }
 
   .gallery-heading > p:last-child {
