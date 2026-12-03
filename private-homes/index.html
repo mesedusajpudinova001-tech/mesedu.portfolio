@@ -15,6 +15,170 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+      <style id="phone-showcase-styles">
+.phone-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(2.5rem, 8vw, 9rem);
+  padding-bottom: clamp(4rem, 8vw, 7.5rem);
+}
+
+.phone-showcase-copy {
+  max-width: 27rem;
+}
+
+.phone-showcase-copy h2 {
+  margin-bottom: 1.35rem;
+  font-size: clamp(2.9rem, 5vw, 5.4rem);
+}
+
+.phone-showcase-copy > p:last-child {
+  margin-bottom: 0;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.phone-stage {
+  position: relative;
+  display: grid;
+  min-height: clamp(38rem, 55vw, 49rem);
+  overflow: hidden;
+  place-items: center;
+  background:
+    radial-gradient(circle at 55% 49%, rgba(112, 41, 56, 0.12), transparent 35%),
+    linear-gradient(145deg, #e4ddd1, #f5f1ea);
+}
+
+.phone-stage::before,
+.phone-stage::after {
+  position: absolute;
+  border: 1px solid rgba(112, 41, 56, 0.2);
+  border-radius: 50%;
+  content: "";
+}
+
+.phone-stage::before {
+  width: min(34rem, 79%);
+  aspect-ratio: 1;
+}
+
+.phone-stage::after {
+  width: min(45rem, 105%);
+  aspect-ratio: 1;
+}
+
+.phone-frame {
+  position: relative;
+  z-index: 1;
+  width: min(22.5rem, 66%);
+  aspect-ratio: 0.48;
+  padding: 0.6rem;
+  border: 0.4rem solid #272a2c;
+  border-radius: 2.35rem;
+  background: #171a1b;
+  box-shadow: 0 2rem 3rem rgba(26, 28, 28, 0.27);
+}
+
+.phone-speaker {
+  position: absolute;
+  z-index: 2;
+  top: 0.95rem;
+  left: 50%;
+  width: 4rem;
+  height: 0.3rem;
+  border-radius: 2rem;
+  background: #0c0e0f;
+  transform: translateX(-50%);
+}
+
+.phone-screen {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  width: 100%;
+  height: 100%;
+  padding: 2.15rem 0.9rem 1rem;
+  overflow: hidden;
+  border-radius: 1.72rem;
+  color: var(--ink);
+  background: #f5f1eb;
+}
+
+.phone-screen-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.phone-screen-label {
+  margin: 0 0 0.1rem;
+  color: var(--wine);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.phone-home {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(42, 35, 39, 0.12);
+  background: #fffdfa;
+}
+
+.phone-home img {
+  width: 100%;
+  height: clamp(7.3rem, 12vw, 10.2rem);
+  object-fit: cover;
+}
+
+.phone-home div {
+  padding: 0.75rem 0.72rem 0.82rem;
+}
+
+.phone-home h3 {
+  margin: 0 0 0.24rem;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.phone-home p,
+.phone-screen-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.6rem;
+  line-height: 1.35;
+}
+
+.phone-screen-note {
+  padding-top: 0.2rem;
+  color: var(--wine);
+}
+
+@media (max-width: 700px) {
+  .phone-showcase {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .phone-stage {
+    min-height: 37rem;
+  }
+
+  .phone-frame {
+    width: min(21rem, 76%);
+  }
+
+}
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#content">К содержанию</a>
@@ -103,6 +267,48 @@
         </div>
       </section>
 
+      <section class="phone-showcase section-shell" aria-labelledby="phone-showcase-title">
+        <div class="phone-showcase-copy reveal">
+          <p class="section-kicker">02 / в телефоне</p>
+          <h2 id="phone-showcase-title">Два дома.<br />Один экран.</h2>
+          <p>
+            Ещё до звонка можно посмотреть разные характеры домов, сохранить то, что понравилось,
+            и спокойно выбрать направление.
+          </p>
+        </div>
+
+        <div class="phone-stage reveal" aria-label="Пример просмотра двух домов внутри экрана телефона">
+          <div class="phone-frame">
+            <div class="phone-speaker"></div>
+            <div class="phone-screen">
+              <div class="phone-screen-top">
+                <span>AFL</span>
+                <span>02 / 05</span>
+              </div>
+              <p class="phone-screen-label">Private homes</p>
+
+              <article class="phone-home">
+                <img src="https://mesedu-private-homes.mesedusajpudinova001.chatgpt.site/assets/home-coast.png" alt="Вилла у моря" />
+                <div>
+                  <h3>Вилла у моря</h3>
+                  <p>540 м² · от 5,6 млн AED</p>
+                </div>
+              </article>
+
+              <article class="phone-home">
+                <img src="https://mesedu-private-homes.mesedusajpudinova001.chatgpt.site/assets/home-lake.png" alt="Дом у озера" />
+                <div>
+                  <h3>Дом у озера</h3>
+                  <p>410 м² · от 3,9 млн AED</p>
+                </div>
+              </article>
+
+              <span class="phone-screen-note">Листайте, чтобы увидеть больше</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="gallery section-shell" aria-label="Ракурсы главной резиденции">
         <div class="gallery-heading">
           <p class="section-kicker">Ракурсы дома</p>
@@ -127,7 +333,7 @@
       <section class="homes section-shell" id="homes" aria-labelledby="homes-title">
         <div class="homes-heading">
           <div>
-            <p class="section-kicker">02 / коллекция</p>
+            <p class="section-kicker">03 / коллекция</p>
             <h2 id="homes-title">Другие дома</h2>
           </div>
           <p>
