@@ -509,6 +509,16 @@ h2 {
   cursor: pointer;
 }
 
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.35rem;
+}
+
+.text-button--link {
+  display: inline-block;
+}
+
 .phone-showcase {
   padding-bottom: clamp(4rem, 8vw, 7.5rem);
 }
@@ -640,7 +650,7 @@ h2 {
 
 .phone-compact-copy h3,
 .phone-screen--hero h3,
-.phone-screen--plan h3 {
+.phone-screen--lake h3 {
   margin: 0 0 0.28rem;
   font-family: var(--sans);
   font-size: 0.76rem;
@@ -670,7 +680,7 @@ h2 {
 }
 
 .phone-screen--hero h3,
-.phone-screen--plan h3 {
+.phone-screen--lake h3 {
   max-width: 10ch;
   margin-bottom: 0.7rem;
   font-size: 0.92rem;
@@ -687,37 +697,288 @@ h2 {
   color: #504c48;
 }
 
-.phone-screen--plan {
+.phone-screen--lake {
   padding-inline: 0.8rem;
-  background: #f8f5ef;
+  background: #e6e3db;
 }
 
-.floor-plan {
+.phone-lake-image {
   width: 100%;
-  margin: 0.2rem 0 0.7rem;
+  height: 44%;
+  min-height: 7.7rem;
+  margin: 0.05rem 0 0.7rem;
+  object-fit: cover;
 }
 
-.floor-plan rect,
-.floor-plan path {
+.plan-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.plan-page-header .brand {
+  color: var(--ink);
+}
+
+.plan-return {
+  color: var(--wine);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.plan-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(17rem, 0.68fr);
+  align-items: end;
+  gap: clamp(2.5rem, 9vw, 11rem);
+  padding-block: clamp(5.5rem, 12vw, 11.5rem);
+}
+
+.plan-hero h1 {
+  max-width: 10ch;
+  margin: 0 0 1.6rem;
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 6.7vw, 7.2rem);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.9;
+}
+
+.plan-hero-copy {
+  max-width: 37rem;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  line-height: 1.55;
+}
+
+.plan-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.plan-metrics > div {
+  min-width: 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.plan-metrics dt {
+  margin-bottom: 0.45rem;
+  color: var(--wine);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.plan-metrics dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 2.1vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.floor-plans {
+  padding-bottom: clamp(5.5rem, 11vw, 10rem);
+}
+
+.floor-plans-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.48fr);
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 5vw, 4.5rem);
+}
+
+.floor-plans-heading > p {
+  max-width: 28rem;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.floor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.7vw, 2.5rem);
+}
+
+.floor-card {
+  display: grid;
+  gap: 1.3rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.8vw, 2.7rem);
+  background: #e5ddd2;
+}
+
+.floor-card--dark {
+  color: var(--paper);
+  background: var(--graphite);
+}
+
+.floor-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.floor-card-header p,
+.floor-card-header strong {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.floor-card-header p {
+  color: var(--wine);
+}
+
+.floor-card--dark .floor-card-header p {
+  color: #d7a5af;
+}
+
+.floor-card-header strong {
+  font-weight: 500;
+}
+
+.plan-canvas {
+  display: grid;
+  min-height: 20rem;
+  place-items: center;
+  padding: clamp(1rem, 2.3vw, 2.3rem);
+  background: #faf7f1;
+}
+
+.floor-card--dark .plan-canvas {
+  background: #202426;
+}
+
+.residence-plan {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.residence-plan rect,
+.residence-plan line {
   fill: none;
   stroke: #5b5752;
-  stroke-width: 1.5;
+  stroke-width: 2.3;
 }
 
-.floor-plan text {
-  fill: #702938;
+.residence-plan text {
+  fill: var(--wine);
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-anchor: middle;
 }
 
-.phone-plan-data {
+.residence-plan--light rect,
+.residence-plan--light line {
+  stroke: rgba(244, 239, 231, 0.72);
+}
+
+.residence-plan--light text {
+  fill: #d7a5af;
+}
+
+.floor-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+  margin: 0;
+}
+
+.floor-details > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(42, 35, 39, 0.15);
+}
+
+.floor-card--dark .floor-details > div {
+  border-color: rgba(244, 239, 231, 0.2);
+}
+
+.floor-details dt,
+.floor-details dd {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.floor-details dt {
+  color: var(--ink-soft);
+}
+
+.floor-card--dark .floor-details dt {
+  color: rgba(244, 239, 231, 0.66);
+}
+
+.floor-details dd {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.plan-contact {
+  color: var(--paper);
+  background: var(--graphite);
+}
+
+.plan-contact-inner {
+  padding-block: clamp(5.5rem, 11vw, 10rem);
+}
+
+.plan-contact .section-kicker {
+  color: #d7a5af;
+}
+
+.plan-contact h2 {
+  max-width: 16ch;
+  margin-bottom: 1.5rem;
+}
+
+.plan-contact-inner > p:not(.section-kicker) {
+  max-width: 33rem;
+  color: rgba(244, 239, 231, 0.7);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.plan-footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.plan-footer p {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 0.58rem;
-  line-height: 1.35;
+  font-size: 0.74rem;
+}
+
+.plan-footer a:last-child {
+  justify-self: end;
+  color: var(--wine);
+  font-size: 0.76rem;
 }
 
 .gallery {
@@ -1246,6 +1507,80 @@ h2 {
     width: min(100% - 2.4rem, 87rem);
   }
 
+  .plan-page-header {
+    padding-block: 1.15rem;
+  }
+
+  .plan-return {
+    font-size: 0.7rem;
+  }
+
+  .plan-hero,
+  .floor-plans-heading {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .plan-hero {
+    padding-block: 4.6rem 5rem;
+  }
+
+  .plan-hero h1 {
+    font-size: clamp(3.1rem, 13vw, 4.7rem);
+  }
+
+  .plan-metrics {
+    gap: 0.55rem;
+  }
+
+  .plan-metrics dt {
+    font-size: 0.55rem;
+  }
+
+  .plan-metrics dd {
+    font-size: 1.35rem;
+  }
+
+  .floor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .floor-card {
+    padding: 1.15rem;
+  }
+
+  .floor-card-header p,
+  .floor-card-header strong {
+    font-size: 0.62rem;
+  }
+
+  .plan-canvas {
+    min-height: 15rem;
+    padding: 0.85rem;
+  }
+
+  .residence-plan text {
+    font-size: 9px;
+  }
+
+  .floor-details {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  .plan-contact-inner {
+    padding-block: 4.8rem;
+  }
+
+  .plan-footer {
+    grid-template-columns: 1fr auto;
+  }
+
+  .plan-footer p {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
   .intro-grid,
   .homes-heading {
     grid-template-columns: 1fr;
@@ -1317,23 +1652,26 @@ h2 {
 
   .phone-compact-copy h3,
   .phone-screen--hero h3,
-  .phone-screen--plan h3 {
+  .phone-screen--lake h3 {
     font-size: 0.76rem;
   }
 
   .phone-compact-copy p,
   .phone-screen-body,
-  .phone-screen-note,
-  .phone-plan-data {
+  .phone-screen-note {
     font-size: 0.49rem;
   }
 
   .phone-screen--hero,
-  .phone-screen--plan {
+  .phone-screen--lake {
     padding-inline: 0.64rem;
   }
 
   .phone-story-image {
+    min-height: 7.3rem;
+  }
+
+  .phone-lake-image {
     min-height: 7.3rem;
   }
 
