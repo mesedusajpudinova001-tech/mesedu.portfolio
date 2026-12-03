@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Планировка главной резиденции Architecture for Living: два этажа, комнаты и площади."
+    />
+    <title>Планировка резиденции — Architecture for Living</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="plan-page">
+    <a class="skip-link" href="#content">К содержанию</a>
+
+    <header class="plan-page-header section-shell">
+      <a class="brand" href="index.html" aria-label="Architecture for Living — на главную">Architecture for Living</a>
+      <a class="plan-return" href="index.html#residence">Вернуться к резиденции</a>
+    </header>
+
+    <main id="content">
+      <section class="plan-hero section-shell" aria-labelledby="plan-page-title">
+        <div>
+          <p class="section-kicker">Dubai Hills · главная резиденция</p>
+          <h1 id="plan-page-title">Планировка,<br />в которой всё<br />на своём месте.</h1>
+          <p class="plan-hero-copy">
+            Два этажа, светлые общие пространства и приватные комнаты — чтобы дом был понятен ещё до первого визита.
+          </p>
+        </div>
+
+        <dl class="plan-metrics" aria-label="Основные параметры дома">
+          <div>
+            <dt>Площадь</dt>
+            <dd>620 м²</dd>
+          </div>
+          <div>
+            <dt>Этажи</dt>
+            <dd>2</dd>
+          </div>
+          <div>
+            <dt>Спальни</dt>
+            <dd>4</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="floor-plans section-shell" aria-labelledby="floors-title">
+        <div class="floor-plans-heading">
+          <div>
+            <p class="section-kicker">План дома</p>
+            <h2 id="floors-title">Два этажа.<br />Одна логика.</h2>
+          </div>
+          <p>
+            Сначала — общая жизнь дома: гостиная, кухня и терраса. Выше — комнаты, тишина и личное пространство.
+          </p>
+        </div>
+
+        <div class="floor-grid">
+          <article class="floor-card">
+            <div class="floor-card-header">
+              <p>01 / первый этаж</p>
+              <strong>330 м²</strong>
+            </div>
+
+            <div class="plan-canvas">
+              <svg class="residence-plan" viewBox="0 0 720 460" role="img" aria-label="План первого этажа">
+                <rect x="25" y="25" width="670" height="410" />
+                <rect x="55" y="55" width="310" height="205" />
+                <rect x="365" y="55" width="165" height="205" />
+                <rect x="530" y="55" width="135" height="205" />
+                <rect x="55" y="260" width="220" height="145" />
+                <rect x="275" y="260" width="185" height="145" />
+                <rect x="460" y="260" width="205" height="145" />
+                <line x1="202" y1="25" x2="202" y2="55" />
+                <line x1="365" y1="157" x2="530" y2="157" />
+                <line x1="275" y1="330" x2="460" y2="330" />
+                <text x="210" y="157">ГОСТИНАЯ</text>
+                <text x="448" y="157">КУХНЯ</text>
+                <text x="597" y="157">ГАРАЖ</text>
+                <text x="165" y="335">ТЕРРАСА</text>
+                <text x="367" y="335">ХОЛЛ</text>
+                <text x="563" y="335">ГОСТЕВАЯ</text>
+              </svg>
+            </div>
+
+            <dl class="floor-details">
+              <div><dt>Гостиная</dt><dd>78 м²</dd></div>
+              <div><dt>Кухня-столовая</dt><dd>46 м²</dd></div>
+              <div><dt>Терраса</dt><dd>54 м²</dd></div>
+              <div><dt>Гостевая спальня</dt><dd>26 м²</dd></div>
+            </dl>
+          </article>
+
+          <article class="floor-card floor-card--dark">
+            <div class="floor-card-header">
+              <p>02 / второй этаж</p>
+              <strong>290 м²</strong>
+            </div>
+
+            <div class="plan-canvas">
+              <svg class="residence-plan residence-plan--light" viewBox="0 0 720 460" role="img" aria-label="План второго этажа">
+                <rect x="25" y="25" width="670" height="410" />
+                <rect x="55" y="55" width="290" height="215" />
+                <rect x="345" y="55" width="150" height="215" />
+                <rect x="495" y="55" width="170" height="215" />
+                <rect x="55" y="270" width="220" height="135" />
+                <rect x="275" y="270" width="185" height="135" />
+                <rect x="460" y="270" width="205" height="135" />
+                <line x1="155" y1="25" x2="155" y2="55" />
+                <line x1="345" y1="150" x2="495" y2="150" />
+                <line x1="275" y1="337" x2="460" y2="337" />
+                <text x="200" y="160">MASTER SUITE</text>
+                <text x="420" y="160">СПАЛЬНЯ 2</text>
+                <text x="580" y="160">СПАЛЬНЯ 3</text>
+                <text x="165" y="338">ТЕРРАСА</text>
+                <text x="367" y="338">ХОЛЛ</text>
+                <text x="563" y="338">ГАРДЕРОБ</text>
+              </svg>
+            </div>
+
+            <dl class="floor-details">
+              <div><dt>Master suite</dt><dd>58 м²</dd></div>
+              <div><dt>Спальня 2</dt><dd>31 м²</dd></div>
+              <div><dt>Спальня 3</dt><dd>29 м²</dd></div>
+              <div><dt>Терраса</dt><dd>41 м²</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="plan-contact">
+        <div class="section-shell plan-contact-inner">
+          <p class="section-kicker">Детали резиденции</p>
+          <h2>Нужны все размеры,<br />материалы и условия?</h2>
+          <p>Полную информацию по дому и актуальную стоимость можно уточнить по номеру ниже.</p>
+          <a class="button button-primary" href="index.html#contacts">Уточнить детали</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="plan-footer section-shell">
+      <a class="brand" href="index.html">Architecture for Living</a>
+      <p>Концептуальная планировка главной резиденции</p>
+      <a href="index.html">На главную</a>
+    </footer>
+  </body>
+</html>
