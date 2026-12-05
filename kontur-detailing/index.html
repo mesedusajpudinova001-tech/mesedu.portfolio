@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ru" data-gallery="captions">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0c0f">
+  <meta name="description" content="Контур — концепт сайта студии детейлинга. Защитная плёнка, полировка и внимание к деталям кузова.">
+  <title>Контур — защита кузова и детейлинг</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/kontur.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./gallery.js" defer></script>
+</head>
+<body>
+  <header class="site-header frame">
+    <a class="wordmark" href="#home" aria-label="Контур, на главную">КОНТУР</a>
+    <nav aria-label="Главное меню">
+      <a href="#services">Услуги</a>
+      <a href="#process">Подход</a>
+      <a href="#work">Работы</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="frame hero" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Студия детейлинга</p>
+        <h1 id="main-title">Защита кузова<br>и детейлинг</h1>
+        <p class="hero-description">Прозрачная защитная плёнка, полировка и уход за кузовом.</p>
+        <a class="button" href="#work">Посмотреть работы</a>
+      </div>
+
+      <figure class="turntable">
+        <button type="button" class="turntable-photo" id="change-angle" aria-label="Показать Porsche 911 сзади">
+          <img id="porsche-photo" src="./assets/porsche-front.webp" width="1120" height="840" alt="Графитовый Porsche 911 спереди" fetchpriority="high">
+        </button>
+        <figcaption class="turntable-caption">
+          <span>Porsche 911</span>
+          <div class="switch" aria-label="Ракурс Porsche 911" role="group">
+            <button type="button" data-angle="front" aria-pressed="true">Спереди</button>
+            <button type="button" data-angle="rear" aria-pressed="false">Сзади</button>
+          </div>
+          <span class="sr-only" aria-live="polite" id="angle-status"></span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="frame content-section" id="services" aria-labelledby="services-title">
+      <div class="section-heading">
+        <p class="eyebrow">Услуги</p>
+        <h2 id="services-title">Что можно сделать с кузовом</h2>
+      </div>
+      <div class="services">
+        <article>
+          <div class="service-image service-image--film">
+            <img src="./assets/porsche-front.webp" width="1120" height="840" alt="" loading="lazy">
+          </div>
+          <div class="service-copy">
+            <h3>Защитная плёнка</h3>
+            <p>Прозрачная плёнка помогает защитить краску от мелких сколов. Можно оклеить переднюю часть или весь кузов и выбрать глянцевый либо матовый финиш.</p>
+            <button type="button" class="button-outline" data-open-work="porsche-work" aria-haspopup="dialog">Пример оклейки</button>
+          </div>
+        </article>
+        <article>
+          <div class="service-image service-image--polish">
+            <img src="./assets/mercedes-maybach.webp" width="1120" height="840" alt="" loading="lazy">
+          </div>
+          <div class="service-copy">
+            <h3>Полировка</h3>
+            <p>Подбираем полировку по состоянию покрытия. Она помогает уменьшить заметность мелких следов моек и вернуть кузову блеск.</p>
+            <button type="button" class="button-outline" data-open-work="maybach-work" aria-haspopup="dialog">Пример полировки</button>
+          </div>
+        </article>
+        <article>
+          <div class="service-image service-image--ceramic">
+            <img src="./assets/mercedes-maybach.webp" width="1120" height="840" alt="" loading="lazy">
+          </div>
+          <div class="service-copy">
+            <h3>Керамическое покрытие</h3>
+            <p>Наносим состав на подготовленный кузов. При уходе за покрытием вода и загрязнения легче смываются.</p>
+            <button type="button" class="button-outline" data-open-work="maybach-work" aria-haspopup="dialog">Пример с керамикой</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="frame content-section" id="process" aria-labelledby="process-title">
+      <div class="section-heading">
+        <p class="eyebrow">Подход</p>
+        <h2 id="process-title">От осмотра<br>до выдачи</h2>
+      </div>
+      <ol class="steps">
+        <li><div><h3>Осматриваем кузов при хорошем свете</h3><p>Показываем, где есть сколы, потёртости и следы моек. Объясняем, какая обработка подойдёт для этих участков.</p></div></li>
+        <li><div><h3>Согласовываем детали до начала</h3><p>Обсуждаем материал, какие части кузова войдут в работу, сколько это займёт и сколько будет стоить.</p></div></li>
+        <li><div><h3>Показываем результат вблизи</h3><p>Вместе смотрим края и стыки, проверяем кузов при свете и объясняем, как ухаживать за покрытием.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="frame content-section" id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <p class="eyebrow">Портфолио</p>
+        <h2 id="work-title">Примеры работ</h2>
+        <p class="gallery-note">Визуализации для концепта студии.</p>
+      </div>
+
+      <article class="work-case" id="x5-detail" aria-labelledby="x5-detail-title" tabindex="-1">
+        <div class="case-copy">
+          <h3 id="x5-detail-title">BMW X5</h3>
+          <p class="case-service">Защита порогов и нижней части дверей</p>
+          <p>В этом примере окрашенные пороги и низ дверей покрыты прозрачной плёнкой. Она помогает защитить их от песка и мелких камней из-под колёс. Цвет и глянец кузова сохранены.</p>
+          <small class="case-note">Визуализация работы</small>
+        </div>
+        <div class="case-gallery">
+          <figure class="case-overview">
+            <img src="./assets/bmw-x5-front-detail.webp" width="1120" height="840" loading="lazy" alt="Графитовый BMW X5, вид спереди и сбоку">
+            <figcaption>Общий вид спереди и сбоку.</figcaption>
+          </figure>
+          <figure class="case-detail">
+            <img src="./assets/bmw-x5-rocker-detail.webp" width="1120" height="840" loading="lazy" alt="Окрашенный порог и стык дверей графитового BMW X5">
+            <figcaption>Порог и стык дверей.</figcaption>
+          </figure>
+          <figure class="case-detail">
+            <img src="./assets/bmw-x5-door-detail.webp" width="1120" height="840" loading="lazy" alt="Нижняя часть передней двери графитового BMW X5 крупным планом">
+            <figcaption>Нижняя часть передней двери.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <div class="switch work-switch" aria-label="Вид галереи" role="group">
+        <button type="button" data-gallery-option="photos" aria-pressed="false">Только фото</button>
+        <button type="button" data-gallery-option="captions" aria-pressed="true">С подписями</button>
+      </div>
+
+      <div class="work-grid">
+        <article class="work-card">
+          <button class="work-photo" type="button" data-open-work="porsche-work" aria-haspopup="dialog" aria-label="Подробнее о Porsche 911">
+            <img src="./assets/porsche-rear.webp" width="1120" height="840" loading="lazy" alt="Графитовый Porsche 911 сзади, под боковым светом">
+          </button>
+          <div class="work-caption">
+            <h3>Porsche 911</h3>
+            <p>Прозрачная плёнка на передней части кузова</p>
+          </div>
+        </article>
+        <article class="work-card">
+          <button class="work-photo" type="button" data-open-work="bmw-work" aria-haspopup="dialog" aria-label="Подробнее о BMW M5 F90">
+            <img src="./assets/bmw-m5-f90.webp" width="1120" height="840" loading="lazy" alt="Матовый чёрный BMW M5 F90 спереди с включёнными фарами">
+          </button>
+          <div class="work-caption">
+            <h3>BMW M5 F90</h3>
+            <p>Матовая защитная плёнка на весь кузов</p>
+          </div>
+        </article>
+        <article class="work-card">
+          <button class="work-photo" type="button" data-open-work="maybach-work" aria-haspopup="dialog" aria-label="Подробнее о Mercedes-Maybach S-класса">
+            <img src="./assets/mercedes-maybach.webp" width="1120" height="840" loading="lazy" alt="Чёрный глянцевый Mercedes-Maybach S-класса, мягкий блик вдоль капота и крыла">
+          </button>
+          <div class="work-caption">
+            <h3>Mercedes-Maybach S-класса</h3>
+            <p>Полировка кузова и керамика</p>
+          </div>
+        </article>
+        <article class="work-card">
+          <button class="work-photo" type="button" data-open-work="bmw-khaki-work" aria-haspopup="dialog" aria-label="Подробнее о BMW M5 F90 в цвете хаки">
+            <img src="./assets/bmw-m5-f90-khaki.webp" width="1120" height="840" loading="lazy" alt="BMW M5 F90 спереди. Сатиновый кузов цвета изумрудный хаки">
+          </button>
+          <div class="work-caption">
+            <h3>BMW M5 F90</h3>
+            <p>Оклейка кузова плёнкой цвета «изумрудный хаки»</p>
+          </div>
+        </article>
+        <article class="work-card">
+          <button class="work-photo" type="button" data-open-work="e63-work" aria-haspopup="dialog" aria-label="Подробнее о Mercedes-AMG E 63 S">
+            <img src="./assets/mercedes-amg-e63.webp" width="1120" height="840" loading="lazy" alt="Графитовый Mercedes-AMG E 63 S с тёмными дисками и оранжевыми суппортами">
+          </button>
+          <div class="work-caption">
+            <h3>Mercedes-AMG E 63 S</h3>
+            <p>Глубокая очистка дисков и суппортов</p>
+          </div>
+        </article>
+        <article class="work-card">
+          <button class="work-photo" type="button" data-open-work="cls-work" aria-haspopup="dialog" aria-label="Подробнее о Mercedes-Benz CLS">
+            <img src="./assets/mercedes-benz-cls.webp" width="1120" height="840" loading="lazy" alt="Чёрный Mercedes-Benz CLS в боковом ракурсе с тёмными оконными рамками">
+          </button>
+          <div class="work-caption">
+            <h3>Mercedes-Benz CLS</h3>
+            <p>Антихром оконных рамок и накладок</p>
+          </div>
+        </article>
+        <article class="work-card">
+          <button class="work-photo" type="button" data-open-work="g63-work" aria-haspopup="dialog" aria-label="Подробнее о Mercedes-AMG G 63">
+            <img src="./assets/mercedes-amg-g63.webp" width="1120" height="840" loading="lazy" alt="Чёрный Mercedes-AMG G 63 с круглыми фарами">
+          </button>
+          <div class="work-caption">
+            <h3>Mercedes-AMG G 63</h3>
+            <p>Детейлинг-мойка кузова</p>
+          </div>
+        </article>
+        <article class="work-card">
+          <a class="work-photo" href="#x5-detail" aria-label="Перейти к разбору защиты кузова BMW X5">
+            <img src="./assets/bmw-x5.webp" width="1120" height="840" loading="lazy" alt="Графитовый BMW X5 в ракурсе сбоку и сзади">
+          </a>
+          <div class="work-caption">
+            <h3>BMW X5</h3>
+            <p>Защитная плёнка на порогах и дверях</p>
+          </div>
+        </article>
+        <article class="work-card">
+          <button class="work-photo" type="button" data-open-work="camry-work" aria-haspopup="dialog" aria-label="Подробнее о Toyota Camry">
+            <img src="./assets/toyota-camry.webp" width="1120" height="840" loading="lazy" alt="Чёрная Toyota Camry XV80 спереди, снятая с низкого ракурса">
+          </button>
+          <div class="work-caption">
+            <h3>Toyota Camry</h3>
+            <p>Прозрачная защитная плёнка на фарах</p>
+          </div>
+        </article>
+        <article class="work-card">
+          <button class="work-photo" type="button" data-open-work="phantom-work" aria-haspopup="dialog" aria-label="Подробнее о Rolls-Royce Phantom Extended">
+            <img src="./assets/rolls-royce-phantom.webp" width="1120" height="840" loading="lazy" alt="Чёрный Rolls-Royce Phantom Extended, вид спереди и сбоку">
+          </button>
+          <div class="work-caption">
+            <h3>Rolls-Royce Phantom Extended</h3>
+            <p>Уход за хромом и решёткой</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="frame content-section reviews-section" id="reviews" aria-labelledby="reviews-title">
+      <div class="section-heading">
+        <h2 id="reviews-title">Отзывы клиентов</h2>
+        <p>Здесь появятся отзывы о работе студии.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <section class="frame content-section" id="contacts" aria-labelledby="contacts-title">
+      <div class="section-heading">
+        <h2 id="contacts-title">Контакты</h2>
+        <p class="contacts-intro">Есть вопросы по услугам или записи? Напишите нам или позвоните.</p>
+      </div>
+      <dl class="contact-grid">
+        <div>
+          <dt>Телефон</dt>
+          <dd>Номер студии</dd>
+        </div>
+        <div>
+          <dt>Telegram</dt>
+          <dd>Ссылка на профиль</dd>
+        </div>
+        <div>
+          <dt>ВКонтакте</dt>
+          <dd>Ссылка на страницу</dd>
+        </div>
+        <div>
+          <dt>Адрес</dt>
+          <dd>Адрес студии</dd>
+        </div>
+      </dl>
+    </section>
+    <div class="frame site-footer">
+      <a class="wordmark" href="#home" aria-label="Контур, наверх">КОНТУР</a>
+      <span>Концепт сайта студии детейлинга</span>
+    </div>
+  </footer>
+
+  <dialog id="porsche-work" class="work-dialog" aria-labelledby="porsche-work-title">
+    <form method="dialog" class="dialog-close"><button type="submit" class="button-muted">Закрыть</button></form>
+    <img src="./assets/porsche-front.webp" width="1120" height="840" loading="lazy" alt="Графитовый Porsche 911 спереди">
+    <div class="dialog-copy">
+      <h2 id="porsche-work-title">Porsche 911</h2>
+      <p>В этом примере прозрачной плёнкой защищены капот, передний бампер, крылья и зеркала. Сохраняются цвет кузова и глянцевый вид покрытия.</p>
+    </div>
+  </dialog>
+  <dialog id="bmw-work" class="work-dialog" aria-labelledby="bmw-work-title">
+    <form method="dialog" class="dialog-close"><button type="submit" class="button-muted">Закрыть</button></form>
+    <img src="./assets/bmw-m5-f90.webp" width="1120" height="840" loading="lazy" alt="Матовый чёрный BMW M5 F90 спереди">
+    <div class="dialog-copy">
+      <h2 id="bmw-work-title">BMW M5 F90</h2>
+      <p>Пример полной оклейки прозрачной матовой плёнкой. Цвет кузова остаётся чёрным, а отражения становятся мягче. В объём входят капот, бамперы, крылья, двери, крыша и крышка багажника.</p>
+    </div>
+  </dialog>
+  <dialog id="maybach-work" class="work-dialog" aria-labelledby="maybach-work-title">
+    <form method="dialog" class="dialog-close"><button type="submit" class="button-muted">Закрыть</button></form>
+    <img src="./assets/mercedes-maybach.webp" width="1120" height="840" loading="lazy" alt="Чёрный глянцевый Mercedes-Maybach S-класса, вид спереди под углом">
+    <div class="dialog-copy">
+      <h2 id="maybach-work-title">Mercedes-Maybach S-класса</h2>
+      <p>При ярком свете на лаке часто видны мелкие следы от моек. На осмотре показываем эти участки и объясняем, какие следы можно сделать менее заметными полировкой.</p>
+      <p>После полировки очищаем кузов и наносим керамику. С ней вода легче скатывается, а кузов проще мыть. Результат полировки удобно смотреть в боковом свете, вблизи капота и крыльев.</p>
+    </div>
+  </dialog>
+  <dialog id="bmw-khaki-work" class="work-dialog" aria-labelledby="bmw-khaki-work-title">
+    <form method="dialog" class="dialog-close"><button type="submit" class="button-muted">Закрыть</button></form>
+    <img src="./assets/bmw-m5-f90-khaki.webp" width="1120" height="840" loading="lazy" alt="BMW M5 F90 в изумрудном хаки с мягким бликом на капоте">
+    <div class="dialog-copy">
+      <h2 id="bmw-khaki-work-title">BMW M5 F90 в изумрудном хаки</h2>
+      <p>В этом примере цвет кузова меняется с помощью виниловой плёнки. Сатиновое покрытие даёт мягкий блик, в котором виден зелёный оттенок.</p>
+      <p>Полная оклейка снаружи включает капот, бамперы, крылья, двери, крышу и крышку багажника.</p>
+    </div>
+  </dialog>
+  <dialog id="e63-work" class="work-dialog" aria-labelledby="e63-work-title">
+    <form method="dialog" class="dialog-close"><button type="submit" class="button-muted">Закрыть</button></form>
+    <img src="./assets/mercedes-amg-e63.webp" width="1120" height="840" loading="lazy" alt="Графитовый Mercedes-AMG E 63 S">
+    <div class="dialog-copy">
+      <h2 id="e63-work-title">Mercedes-AMG E 63 S</h2>
+      <p>В этом примере показан уход за колёсами. Тормозную пыль и дорожный налёт убирают с дисков и видимых поверхностей суппортов. Отдельно очищают участки между спицами и вокруг крепежа.</p>
+    </div>
+  </dialog>
+  <dialog id="cls-work" class="work-dialog" aria-labelledby="cls-work-title">
+    <form method="dialog" class="dialog-close"><button type="submit" class="button-muted">Закрыть</button></form>
+    <img src="./assets/mercedes-benz-cls.webp" width="1120" height="840" loading="lazy" alt="Чёрный Mercedes-Benz CLS с тёплым отблеском вдоль дверей">
+    <div class="dialog-copy">
+      <h2 id="cls-work-title">Mercedes-Benz CLS</h2>
+      <p>Антихром меняет вид небольших деталей кузова. В этом примере хромированные рамки окон и наружные накладки оклеены чёрной глянцевой плёнкой в тон кузова.</p>
+    </div>
+  </dialog>
+  <dialog id="g63-work" class="work-dialog" aria-labelledby="g63-work-title">
+    <form method="dialog" class="dialog-close"><button type="submit" class="button-muted">Закрыть</button></form>
+    <img src="./assets/mercedes-amg-g63.webp" width="1120" height="840" loading="lazy" alt="Чёрный глянцевый Mercedes-AMG G 63">
+    <div class="dialog-copy">
+      <h2 id="g63-work-title">Mercedes-AMG G 63</h2>
+      <p>В этом примере показана детейлинг-мойка кузова. Помимо самих панелей очищают решётку радиатора, стыки, зоны вокруг эмблем и подножки. После мойки кузов и зазоры просушивают.</p>
+    </div>
+  </dialog>
+  <dialog id="camry-work" class="work-dialog" aria-labelledby="camry-work-title">
+    <form method="dialog" class="dialog-close"><button type="submit" class="button-muted">Закрыть</button></form>
+    <img src="./assets/toyota-camry.webp" width="1120" height="840" loading="lazy" alt="Передняя часть чёрной Toyota Camry XV80">
+    <div class="dialog-copy">
+      <h2 id="camry-work-title">Toyota Camry</h2>
+      <p>На обе передние фары наносят прозрачную плёнку. Она помогает защитить поверхность от мелких камней и царапин.</p>
+    </div>
+  </dialog>
+  <dialog id="phantom-work" class="work-dialog" aria-labelledby="phantom-work-title">
+    <form method="dialog" class="dialog-close"><button type="submit" class="button-muted">Закрыть</button></form>
+    <img src="./assets/rolls-royce-phantom.webp" width="1120" height="840" loading="lazy" alt="Чёрный Rolls-Royce Phantom Extended с хромированной решёткой и рамками окон">
+    <div class="dialog-copy">
+      <h2 id="phantom-work-title">Rolls-Royce Phantom Extended</h2>
+      <p>С планок решётки и хромированных рамок окон бережно убирают дорожный налёт. После очистки детали вытирают насухо, включая зазоры между планками.</p>
+    </div>
+  </dialog>
+</body>
+</html>
