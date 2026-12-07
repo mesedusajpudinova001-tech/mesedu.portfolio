@@ -44,6 +44,7 @@ h1,h2,h3{font-weight:650;line-height:1.08;letter-spacing:-.045em}h1{font-size:cl
 .faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";position:absolute;right:5px;color:var(--blue);font-weight:500;top:14px}.faq details[open] summary::after{content:"−"}.faq-answer{padding:0 24px 16px 0;max-width:720px}
 .pagehead{padding:clamp(53px,8vw,100px) 0 clamp(32px,6vw,64px);background:#eff5f7;border-bottom:1px solid #d5e5ed}
 .pagehead h1{max-width:780px}.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;color:var(--blue);font-weight:620;font-size:.9rem}
+.page-path{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}.page-path .back{margin-bottom:0}.page-path .go-home{min-height:44px;padding:8px 13px;font-size:.875rem}
 .detail-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,6vw,70px)}.detail-grid h2{font-size:clamp(1.55rem,3.2vw,2.35rem)}
 .clean-list{padding-left:20px;margin-block:16px 27px}.clean-list li{padding-left:6px;margin-block:8px}.clean-list li::marker{color:var(--blue)}
 .aside,.callout{border:1px solid var(--line);background:var(--mist);border-radius:var(--radius);padding:clamp(18px,3vw,30px)}
