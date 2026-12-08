@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru" data-palette="patisserie">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f1">
+  <meta name="description" content="Мука и ягоды. Торты и десерты на заказ с выбором веса, даты доставки или самовывоза. Демо-кондитерская.">
+  <title>Мука и ягоды — торты и десерты на заказ</title>
+  <link rel="icon" href="./images/favicon.webp" type="image/webp">
+  <script>
+    const designQuery = new URLSearchParams(location.search);
+    const palette = designQuery.get('palette');
+    const photos = designQuery.get('photos');
+    if (palette === 'lilac') {
+      document.documentElement.dataset.palette = 'lilac';
+    } else if (palette === 'burgundy' || photos === 'original' || photos === 'sage') {
+      document.documentElement.dataset.palette = 'burgundy';
+    }
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./menu.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Перейти к десертам</a>
+  <header class="site-header" id="top">
+    <div class="shell header-layout">
+      <a class="wordmark" href="#top" aria-label="Мука и ягоды, главная"><span class="brand-mark" aria-hidden="true">❋</span>Мука и ягоды<span class="brand-period" aria-hidden="true">.</span></a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#catalog">Десерты</a>
+        <a href="#delivery">Доставка</a>
+      </nav>
+      <button class="cart-trigger" type="button" aria-haspopup="dialog">
+        <span class="bag-icon" aria-hidden="true"></span> Корзина <span class="cart-count" data-cart-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell" aria-labelledby="main-title">
+      <div class="hero-content">
+        <p class="eyebrow"><span aria-hidden="true"></span> Торты и десерты на заказ</p>
+        <h1 id="main-title">Повод для <em>сладкого</em></h1>
+        <p class="hero-description">Торты к празднику, моти к чаю и ягоды в шоколаде, которыми хочется поделиться.</p>
+        <a class="button button-primary hero-button" href="#catalog">Выбрать десерт</a>
+      </div>
+      <figure class="hero-figure">
+        <img src="./images/patisserie/hero-cake-berries.webp" alt="Шоколадный торт с малиной, ежевикой и голубикой на стеклянной подставке" width="1448" height="1086" fetchpriority="high">
+        <figcaption>Шоколадный торт с ягодами</figcaption>
+      </figure>
+      <script>
+        if (document.documentElement.dataset.palette !== 'patisserie') {
+          document.querySelector('.hero-figure img').src = './images/cake-berries.webp';
+        }
+      </script>
+    </section>
+
+    <div class="shell service-rail" aria-label="Условия заказа">
+      <a href="#catalog"><span class="rail-symbol" aria-hidden="true">✦</span><span>Торты от 1 кг</span></a>
+      <a href="#delivery"><span class="rail-symbol" aria-hidden="true">✦</span><span>Заказ за 2 дня</span></a>
+      <a href="#delivery"><span class="rail-symbol" aria-hidden="true">✦</span><span>Доставка и самовывоз</span></a>
+    </div>
+
+    <section id="catalog" class="catalog shell" aria-labelledby="catalog-title">
+      <div class="catalog-header">
+        <div>
+          <h2 id="catalog-title">Десерты</h2>
+          <p>Выбери вкус и размер. Количество можно изменить в корзине.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Категории десертов">
+          <button type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" data-filter="cakes" aria-pressed="false">Торты</button>
+          <button type="button" data-filter="pastries" aria-pressed="false">Сладости</button>
+        </div>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+      <noscript><p>Чтобы выбрать десерт и открыть корзину, включи JavaScript в браузере.</p></noscript>
+    </section>
+
+    <section class="delivery" id="delivery" aria-labelledby="delivery-title">
+      <div class="shell delivery-layout">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true"></span> Получение заказа</p>
+          <h2 id="delivery-title">К нужному дню</h2>
+          <p>Оформи заказ минимум за 2 дня. Дату и удобный интервал можно выбрать в корзине.</p>
+          <a class="button button-light" href="#catalog">Посмотреть десерты</a>
+        </div>
+        <div class="delivery-options">
+          <article>
+            <div class="delivery-option-title"><h3>Доставка</h3><span>450 ₽</span></div>
+            <p>Курьер привезёт десерты по указанному адресу в выбранный интервал.</p>
+          </article>
+          <article>
+            <div class="delivery-option-title"><h3>Самовывоз</h3><span>Бесплатно</span></div>
+            <p>Выбери удобное время, чтобы забрать заказ самостоятельно.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-layout">
+      <a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true">❋</span>Мука и ягоды<span class="brand-period" aria-hidden="true">.</span></a>
+      <p>Демо-кондитерская. Заказы оформляются для примера.</p>
+    </div>
+  </footer>
+
+  <dialog id="cart-dialog" class="cart-dialog"></dialog>
+  <div class="toast" id="cart-toast" hidden>
+    <span role="status" id="cart-status"></span>
+    <button class="toast-cart" type="button">Открыть корзину</button>
+  </div>
+</body>
+</html>
