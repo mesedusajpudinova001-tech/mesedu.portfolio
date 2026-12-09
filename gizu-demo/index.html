@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4ebdf">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Демо сайта кафе GIZU в Махачкале с меню, бронью столика, самовывозом и доставкой.">
+  <title>GIZU · Меню и бронь столика</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#menu">Перейти к меню</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top" aria-label="GIZU, на главную">
+        <img src="assets/mark.svg" alt="" width="42" height="42">
+        <span>GIZU<small>Махачкала</small></span>
+      </a>
+      <span class="demo-label">Демо сайта</span>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="main-heading">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <h1 id="main-heading">Современный взгляд<br class="hero-break"> на традиции гор</h1>
+          <p>Завтраки, дагестанские чуду и кофе.</p>
+          <nav class="hero-nav" aria-label="Основная навигация">
+            <a class="button button-primary hero-booking" href="#reserve">Забронировать столик</a>
+            <a class="hero-menu" href="#menu">Посмотреть меню</a>
+          </nav>
+        </div>
+        <div class="hero-picture">
+          <img src="assets/interior.svg" alt="Зал GIZU с арками, плетёными светильниками и бордовым ковром" width="926" height="1298" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section shell" id="menu" aria-labelledby="menu-heading">
+      <header class="section-header menu-header">
+        <h2 id="menu-heading">Меню</h2>
+        <button class="cart-trigger" type="button" data-cart-open aria-haspopup="dialog">
+          Корзина <span class="cart-badge" data-cart-count hidden></span>
+        </button>
+      </header>
+      <p class="menu-note">Цены для демо взяты из опубликованного меню. Актуальные цены уточняются.</p>
+      <div id="menu-app"></div>
+      <noscript><p>Для интерактивного меню и форм нужен JavaScript.</p></noscript>
+    </section>
+
+    <section class="section reserve-section" id="reserve" aria-labelledby="reserve-heading">
+      <div class="shell reserve-layout">
+        <header class="section-header reserve-header">
+          <h2 id="reserve-heading">Забронировать столик</h2>
+          <p>Выберите дату, время и число гостей. При желании добавьте блюда к приходу.</p>
+        </header>
+        <div id="reserve-app"></div>
+      </div>
+    </section>
+
+    <section class="section order-section" id="order" aria-labelledby="order-heading">
+      <div class="shell order-layout">
+        <header class="section-header order-header">
+          <h2 id="order-heading">Самовывоз и доставка</h2>
+          <p>Соберите заказ и выберите, как его получить.</p>
+        </header>
+        <div id="order-app"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-layout">
+      <div>
+        <p class="footer-name">GIZU · Махачкала</p>
+        <p>Ежедневно, 08:00–22:00</p>
+      </div>
+      <nav class="footer-nav" aria-label="Контакты и разделы сайта">
+        <a href="https://www.instagram.com/gizu.mhk/">Instagram GIZU</a>
+        <a href="#menu">Меню</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="cart-dialog" aria-label="Корзина"></dialog>
+  <dialog id="dish-dialog" aria-label="Информация о блюде"></dialog>
+  <div class="sr-only" id="live-status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
