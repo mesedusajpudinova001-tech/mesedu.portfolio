@@ -518,69 +518,39 @@ dialog .dish-photo, .dish-detail-photo {
 }
 
 @media (max-width: 700px) {
-  .masthead {
-    position: absolute;
-    z-index: 1;
-    inset: 0 0 auto;
-    padding-top: env(safe-area-inset-top, 0px);
-    background: transparent;
-  }
-  .masthead-inner {
-    min-height: 66px;
-    border-bottom-color: rgb(255 255 255 / .26);
-  }
-  .brand { color: var(--white); }
-  .brand small, .demo-label { color: #fff3e7; }
-  .hero {
-    position: relative;
-    isolation: isolate;
-    background: #2a1e18;
-    color: var(--white);
-  }
+  .masthead-inner { min-height: 66px; }
   .hero-layout {
-    min-height: 100vh;
-    min-height: 100svh;
-    align-content: end;
-    gap: 0;
-    padding-top: calc(96px + env(safe-area-inset-top, 0px));
-    padding-bottom: max(42px, calc(26px + env(safe-area-inset-bottom, 0px)));
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: clamp(10px, 3.2vw, 22px);
+    padding-block: clamp(32px, 9.5vw, 64px);
   }
-  .hero-copy { max-width: 33rem; }
+  .hero-copy { min-width: 0; }
   .hero-copy h1 {
     max-width: 15ch;
-    font-size: clamp(2.4rem, 10.1vw, 3.65rem);
+    font-size: clamp(1.3rem, 6.7vw, 2.85rem);
   }
   .hero-copy > p {
-    margin-top: 14px;
-    color: #fff3e7;
+    margin-top: 12px;
+    font-size: clamp(.875rem, 3.15vw, 1.05rem);
   }
-  .hero-nav { margin-top: 20px; }
-  .hero-nav .button { padding-inline: 14px; }
-  .hero-nav .hero-menu { min-width: 82px; }
-  .hero-nav .hero-booking { border-color: #b9858d; }
+  .hero-nav {
+    gap: 8px;
+    margin-top: 17px;
+  }
+  .hero-nav .button {
+    min-height: 44px;
+    padding-inline: 10px;
+    font-size: .82rem;
+  }
+  .hero-nav .hero-menu { min-width: 72px; }
   .hero-picture {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    width: auto;
-    aspect-ratio: auto;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: #2a1e18;
+    width: 100%;
+    max-height: 390px;
+    aspect-ratio: 2 / 3;
+    padding: 4px;
+    border-radius: 50% 50% 3px 3px / 32% 32% 3px 3px;
   }
   .hero-picture img { object-position: 43% center; }
-  .hero-picture::after {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg,
-      rgb(26 17 12 / .70),
-      rgb(26 17 12 / .08) 30%,
-      rgb(26 17 12 / .20) 40%,
-      rgb(26 17 12 / .64) 58%,
-      rgb(26 17 12 / .86) 100%);
-    content: "";
-  }
   .dish-description { font-size: .89rem; }
 }
 
