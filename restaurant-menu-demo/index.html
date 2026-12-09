@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170803">
+  <meta name="description" content="Демо-ресторан. Посмотрите меню, закажите еду на вынос или с доставкой, забронируйте столик с блюдами к приходу.">
+  <title>Демо-ресторан · Меню и бронь</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#menu">Перейти к меню</a>
+  <main>
+    <section class="hero" aria-label="Главная">
+      <picture class="hero-picture">
+        <source media="(max-width: 700px)" srcset="assets/hero-mobile.webp">
+        <img src="assets/hero-desktop.webp" alt="" fetchpriority="high">
+      </picture>
+      <nav class="hero-nav" aria-label="Основная навигация">
+        <a class="hero-action" href="#menu">Меню</a>
+        <a class="hero-action" href="#reserve">Забронировать столик</a>
+      </nav>
+    </section>
+
+    <section class="section menu-section shell" id="menu" aria-labelledby="menu-heading">
+      <header class="section-header menu-header">
+        <div>
+          <h1 id="menu-heading">Меню</h1>
+          <a class="order-shortcut" href="#order">Самовывоз и доставка</a>
+        </div>
+        <button class="cart-trigger" type="button" data-cart-open aria-haspopup="dialog">
+          Корзина <span class="cart-badge" data-cart-count hidden></span>
+        </button>
+      </header>
+      <div id="menu-app"></div>
+      <noscript><p>Включите JavaScript, чтобы открыть меню и оформить заявку.</p></noscript>
+    </section>
+
+    <section class="section reserve-section" id="reserve" aria-labelledby="reserve-heading">
+      <div class="shell reserve-layout">
+        <header class="section-header reserve-header">
+          <h2 id="reserve-heading">Забронировать столик</h2>
+          <p>Выберите дату, время и число гостей. При желании добавьте блюда к приходу.</p>
+        </header>
+        <div id="reserve-app"></div>
+      </div>
+    </section>
+
+    <section class="section order-section" id="order" aria-labelledby="order-heading">
+      <div class="shell order-layout">
+        <header class="section-header order-header">
+          <h2 id="order-heading">Заказ на вынос и доставка</h2>
+          <p>Выберите блюда, самовывоз или доставку. Сайт соберёт детали в готовое сообщение для WhatsApp.</p>
+        </header>
+        <div id="order-app"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-layout">
+      <div>
+        <p class="footer-name">Демо-ресторан</p>
+        <p>Ежедневно, 12:00–23:00</p>
+      </div>
+      <section class="footer-contacts" aria-labelledby="footer-contacts-heading">
+        <h2 id="footer-contacts-heading">Контакты · пример</h2>
+        <dl class="footer-contact-list">
+          <div><dt>Телефон</dt><dd>Место для номера</dd></div>
+          <div><dt>WhatsApp</dt><dd data-restaurant-whatsapp="">Место для рабочего номера</dd></div>
+          <div><dt>Соцсети</dt><dd>Место для ссылки</dd></div>
+        </dl>
+      </section>
+      <nav class="footer-nav" aria-label="Разделы сайта">
+        <a href="#menu">Меню</a>
+        <a href="#reserve">Бронь столика</a>
+        <a href="#order">Самовывоз и доставка</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="cart-dialog" aria-label="Корзина"></dialog>
+  <dialog id="dish-dialog" aria-label="Информация о блюде"></dialog>
+  <div class="sr-only" id="live-status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
