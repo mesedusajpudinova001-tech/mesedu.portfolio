@@ -222,7 +222,6 @@ legend { padding: 0; }
   height: 100%;
   padding: 3%;
   object-fit: contain;
-  filter: drop-shadow(0 3px 4px rgb(40 32 23 / .13));
 }
 .dish-info, .dish-body {
   display: flex;
@@ -471,7 +470,6 @@ dialog .dish-photo, .dish-detail-photo {
 .dish-detail-photo {
   max-height: min(42vh, 350px);
   object-fit: contain;
-  filter: drop-shadow(0 3px 4px rgb(40 32 23 / .13));
 }
 #dish-dialog .dish-actions { margin-top: 13px; }
 .cart-items { display: grid; gap: 0; }
