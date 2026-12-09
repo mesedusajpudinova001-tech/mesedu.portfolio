@@ -11,6 +11,9 @@
 
   if (!menu || !reservation || !order || !cartDialog || !dishDialog || !Array.isArray(groups)) return;
 
+  const whatsappNumber = (document.body.dataset.restaurantWhatsapp || "").trim();
+  const whatsappChat = /^[1-9]\d{6,14}$/.test(whatsappNumber) ? `https://wa.me/${whatsappNumber}` : "";
+
   const dishes = new Map(groups.flatMap(group => group.items.map(dish => [dish.id, dish])));
   const variants = new Map();
   for (const dish of dishes.values()) {
@@ -127,9 +130,8 @@
   }
 
   const menuSections = [
-    { label: "Еда", groups: groups.filter(group => group.kind === "food" && group.id !== "desserts") },
-    { label: "Десерты", groups: groups.filter(group => group.id === "desserts") },
-    { label: "Напитки", groups: groups.filter(group => group.kind === "drinks") },
+    { label: "Блюда", headingId: "menu-dishes", groups: groups.filter(group => group.kind === "food") },
+    { label: "Напитки", headingId: "menu-drinks", groups: groups.filter(group => group.kind === "drinks") },
   ];
 
   menu.innerHTML = `
@@ -152,7 +154,7 @@
       ${section.headingId ? `<h2 class="menu-section-heading" id="${section.headingId}" tabindex="-1">${section.label}</h2>` : ""}
       ${section.groups.map(group => `
         <section class="menu-category" id="menu-category-${escape(group.id)}" tabindex="-1">
-          <h2>${escape(group.name)}</h2>
+          ${group.name === section.label ? "" : `<h2>${escape(group.name)}</h2>`}
           <div class="dish-grid menu-grid">${group.items.map(dishCard).join("")}</div>
         </section>
       `).join("")}
@@ -169,10 +171,13 @@
     <input name="phone" type="tel" inputmode="tel" autocomplete="off" minlength="7" maxlength="24" placeholder="+7 999 123-45-67" required>
   </label>`;
 
-  const copyActions = `<div class="form-actions">
+  const preparedActions = `<div class="form-actions">
+    ${whatsappChat ? `<a class="button button-primary" data-whatsapp-launch target="_blank" rel="noopener noreferrer">Открыть WhatsApp</a>` : ""}
     <button type="button" class="button button-secondary" data-copy-message>Скопировать текст</button>
     <p class="mini-note" data-copy-feedback role="status"></p>
   </div>`;
+
+  const whatsappInstructions = "WhatsApp откроется с готовым текстом. Нажмите «Отправить» в чате.";
 
   reservation.innerHTML = `
     <form class="reserve-form" autocomplete="off">
@@ -194,14 +199,14 @@
         ${phoneField}
       </div>
       <div class="form-actions">
-        <button type="submit" class="button button-primary" aria-describedby="reserve-demo-note">Посмотреть заявку</button>
+        <button type="submit" class="button button-primary" aria-describedby="reserve-demo-note">${whatsappChat ? "Открыть бронь в WhatsApp" : "Посмотреть заявку"}</button>
       </div>
-      <p class="mini-note" id="reserve-demo-note">Попробуйте с примерными данными. Заявка доступна для просмотра и копирования.</p>
+      <p class="mini-note" id="reserve-demo-note">${whatsappChat ? `${whatsappInstructions} Бронь подтвердит кафе.` : "Заявка доступна для просмотра и копирования."}</p>
     </form>
     <section class="demo-result order-message" data-reserve-result aria-labelledby="reserve-message-heading" hidden>
-      <h3 id="reserve-message-heading" tabindex="-1">Пример заявки на бронь</h3>
+      <h3 id="reserve-message-heading" tabindex="-1">Заявка на бронь</h3>
       <pre data-reserve-message></pre>
-      ${copyActions}
+      ${preparedActions}
     </section>`;
 
   const reserveForm = reservation.querySelector("form");
@@ -249,13 +254,13 @@
         ${phoneField}
       </div>
       ${totalsMarkup}
-      <div class="form-actions"><button type="submit" class="button button-primary" aria-describedby="order-demo-note" disabled>Посмотреть заказ</button></div>
-      <p class="mini-note" id="order-demo-note">Попробуйте с примерными данными. Заказ доступен для просмотра и копирования.</p>
+      <div class="form-actions"><button type="submit" class="button button-primary" aria-describedby="order-demo-note" disabled>${whatsappChat ? "Открыть заказ в WhatsApp" : "Посмотреть заказ"}</button></div>
+      <p class="mini-note" id="order-demo-note">${whatsappChat ? whatsappInstructions : "Заказ доступен для просмотра и копирования."}</p>
     </form>
     <section class="demo-result order-message" data-order-result aria-labelledby="order-message-heading" hidden>
-      <h3 id="order-message-heading" tabindex="-1">Пример заказа</h3>
+      <h3 id="order-message-heading" tabindex="-1">Готовый текст заказа</h3>
       <pre data-order-message></pre>
-      ${copyActions}
+      ${preparedActions}
     </section>`;
 
   const checkout = order.querySelector("form");
@@ -286,6 +291,18 @@
         feedback.textContent = "Текст выделен. Скопируйте его с помощью устройства.";
       }
     });
+  }
+
+  function showPreparedRequest(result, output, heading, message) {
+    output.textContent = message;
+    result.hidden = false;
+    heading.focus();
+
+    if (whatsappChat) {
+      const link = result.querySelector("[data-whatsapp-launch]");
+      link.href = `${whatsappChat}?text=${encodeURIComponent(message)}`;
+      window.open(link.href, "_blank", "noopener,noreferrer");
+    }
   }
 
   function rows(basket, emptyMessage) {
@@ -333,12 +350,14 @@
   function clearPreparedOrder() {
     orderResult.hidden = true;
     orderMessage.textContent = "";
+    orderResult.querySelector("[data-whatsapp-launch]")?.removeAttribute("href");
     orderResult.querySelector("[data-copy-feedback]").textContent = "";
   }
 
   function clearPreparedReservation() {
     reserveResult.hidden = true;
     reserveMessage.textContent = "";
+    reserveResult.querySelector("[data-whatsapp-launch]")?.removeAttribute("href");
     reserveResult.querySelector("[data-copy-feedback]").textContent = "";
   }
 
@@ -538,9 +557,7 @@
       ...(delivery ? ["Доставка и итоговая сумма уточняются."] : []),
       "Подтвердите, пожалуйста, наличие, сумму и время.",
     ].join("\n");
-    orderMessage.textContent = message;
-    orderResult.hidden = false;
-    orderHeading.focus();
+    showPreparedRequest(orderResult, orderMessage, orderHeading, message);
   });
 
   reserveOption.addEventListener("change", () => {
@@ -569,14 +586,12 @@
       "",
       "Подтвердите, пожалуйста, бронь.",
     ].join("\n");
-    reserveMessage.textContent = message;
-    reserveResult.hidden = false;
-    reserveHeading.focus();
+    showPreparedRequest(reserveResult, reserveMessage, reserveHeading, message);
   });
 
   refreshCart();
   refreshReserve();
-  if (location.hash === "#menu-drinks" || location.hash.startsWith("#menu-category-")) {
+  if (["#menu-dishes", "#menu-drinks"].includes(location.hash) || location.hash.startsWith("#menu-category-")) {
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }
 })();

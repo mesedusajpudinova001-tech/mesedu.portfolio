@@ -97,22 +97,14 @@ legend { padding: 0; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 24px;
+  gap: 10px;
   margin-top: 28px;
 }
-.hero-nav .hero-booking {
+.hero-nav .button {
   min-height: 53px;
   padding-inline: 20px;
 }
-.hero-menu {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  color: var(--ink);
-  font-weight: 650;
-  text-decoration-color: var(--honey);
-  text-underline-offset: .3em;
-}
+.hero-nav .hero-menu { min-width: 90px; }
 .hero-picture {
   justify-self: center;
   width: min(100%, 485px);
