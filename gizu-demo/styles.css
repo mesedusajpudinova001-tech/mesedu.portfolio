@@ -518,14 +518,68 @@ dialog .dish-photo, .dish-detail-photo {
 }
 
 @media (max-width: 700px) {
-  .masthead-inner { min-height: 66px; }
-  .hero-layout { gap: 24px; }
-  .hero-copy h1 { max-width: 15ch; }
-  .hero-nav { margin-top: 17px; }
+  .masthead {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    padding-top: env(safe-area-inset-top, 0px);
+    background: transparent;
+  }
+  .masthead-inner {
+    min-height: 66px;
+    border-bottom-color: rgb(255 255 255 / .26);
+  }
+  .brand { color: var(--white); }
+  .brand small, .demo-label { color: #fff3e7; }
+  .hero {
+    position: relative;
+    isolation: isolate;
+    background: #2a1e18;
+    color: var(--white);
+  }
+  .hero-layout {
+    min-height: 100vh;
+    min-height: 100svh;
+    align-content: end;
+    gap: 0;
+    padding-top: calc(96px + env(safe-area-inset-top, 0px));
+    padding-bottom: max(42px, calc(26px + env(safe-area-inset-bottom, 0px)));
+  }
+  .hero-copy { max-width: 33rem; }
+  .hero-copy h1 {
+    max-width: 15ch;
+    font-size: clamp(2.4rem, 10.1vw, 3.65rem);
+  }
+  .hero-copy > p {
+    margin-top: 14px;
+    color: #fff3e7;
+  }
+  .hero-nav { margin-top: 20px; }
+  .hero-nav .button { padding-inline: 14px; }
+  .hero-nav .hero-menu { min-width: 82px; }
+  .hero-nav .hero-booking { border-color: #b9858d; }
   .hero-picture {
-    width: min(100%, 365px);
-    aspect-ratio: 1.32;
-    border-radius: 50% 50% 3px 3px / 40% 40% 3px 3px;
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: auto;
+    aspect-ratio: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #2a1e18;
+  }
+  .hero-picture img { object-position: 43% center; }
+  .hero-picture::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      rgb(26 17 12 / .70),
+      rgb(26 17 12 / .08) 30%,
+      rgb(26 17 12 / .20) 40%,
+      rgb(26 17 12 / .64) 58%,
+      rgb(26 17 12 / .86) 100%);
+    content: "";
   }
   .dish-description { font-size: .89rem; }
 }
